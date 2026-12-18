@@ -73,7 +73,7 @@ if uploaded_file is not None:
             result_df = X_batch.copy()
             result_df['Predicted Probability'] = probs
 
-            # 自动匹配名为 label / Label / LABEL 的列
+            # 自动匹配名为 label / Label / LABEL 的列，输入没有的情况下，不会自动填充，默认输出为none
             matched_label_cols = [c for c in df.columns if c.lower() == 'label']
             if matched_label_cols:
                 result_df['Label'] = df[matched_label_cols[0]].values
